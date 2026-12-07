@@ -16,3 +16,33 @@ wheels/
 # Archivos personales (Claude Code, .env.local, etc.)
 *.local
 *.local.*
+
+# Audit trail generado en ejecución
+logs/
+
+# Modelo de embeddings descargado por FastEmbed
+.cache/
+
+# Variantes de .env con secretos (se versiona solo la plantilla)
+.env.*
+!.env.example
+
+# IDEs y editores
+.idea/
+.vscode/
+*.swp
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Caches de herramientas de Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Vector store persistente (RAG y memoria de largo plazo)
+chroma.db/
