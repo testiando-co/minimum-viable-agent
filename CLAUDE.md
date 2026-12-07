@@ -9,6 +9,14 @@ Agente que asiste a un ingeniero de QA: analiza un Work Item (WI) a partir de 3 
 - `uv run python src/main_mva.py` — ejecutar el agente
 - Tras `uv add <pkg>`, regenerar: `uv export --no-hashes --no-header --no-emit-project --format requirements-txt > requirements.txt`
 
+## Flujo de desarrollo (TDD)
+
+Para todo cambio de código, en este orden:
+
+1. **Tests unitarios primero**: escribir o actualizar los tests en `tests/test_unitarias.py` (LLM simulado, sin API key) que describan el comportamiento esperado.
+2. **Luego el código**: implementar en `src/` lo necesario para cumplir esos tests.
+3. **Después, ejecutar los tests** (`uv run pytest -v`) para comprobar que pasan; si alguno falla, corregir el código (no debilitar el test) y volver a ejecutar. No dar la tarea por terminada sin la suite en verde.
+
 ## Estructura (proyecto uv bare, plano según la guía)
 
 - `src/` sin paquete: los imports son directos (`from schemas import QATestPlanOutput`); pytest tiene `pythonpath = ["src"]`.
@@ -47,3 +55,14 @@ Agente que asiste a un ingeniero de QA: analiza un Work Item (WI) a partir de 3 
 ## Progreso
 
 Estado por nivel de madurez, decisiones y pendientes: @.claude/progreso.md
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
